@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Messi - Learning Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            margin-left: 2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #3b82f6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(6, 182, 212, 0.1));
+            border-radius: 1rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .roles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .role-card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .role-card:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .role-card h3 {
+            color: #3b82f6;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .role-card p {
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .features {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .features li {
+            padding: 0.5rem 0;
+            color: #94a3b8;
+        }
+
+        .features li:before {
+            content: "✓ ";
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .dashboard {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .stat-box {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-box .number {
+            font-size: 2rem;
+            color: #3b82f6;
+            font-weight: bold;
+        }
+
+        .stat-box .label {
+            color: #94a3b8;
+            margin-top: 0.5rem;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .course-card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 0.5rem;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .course-card:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .course-header {
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            padding: 1rem;
+            color: white;
+        }
+
+        .course-body {
+            padding: 1rem;
+        }
+
+        .course-body h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar {
+            background: rgba(148, 163, 184, 0.2);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #3b82f6, #06b6d4);
+            height: 100%;
+            transition: width 0.3s;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #cbd5e1;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.75rem;
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 0.5rem;
+            color: #e2e8f0;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: #64748b;
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav a {
+                margin-left: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">📚 LMS Messi</div>
+            <nav>
+                <a onclick="showPage('home')">Home</a>
+                <a onclick="showPage('student')">Student</a>
+                <a onclick="showPage('teacher')">Teacher</a>
+                <a onclick="showPage('promoter')">Promoter</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- HOME PAGE -->
+        <div id="home" class="dashboard active">
+            <div class="hero">
+                <h1>Welcome to LMS Messi</h1>
+                <p>A Beautiful Learning Management System for Modern Education</p>
+                <button class="btn" onclick="showPage('student')">Start Learning</button>
+                <button class="btn" onclick="showPage('teacher')">Create Course</button>
+            </div>
+
+            <h2 style="margin: 2rem 0; text-align: center;">Three Powerful Roles</h2>
+            <div class="roles">
+                <div class="role-card">
+                    <h3>👨‍🎓 Student</h3>
+                    <p>Access courses, watch lessons, and track your progress</p>
+                    <ul class="features">
+                        <li>Browse course catalog</li>
+                        <li>Watch video lessons</li>
+                        <li>Complete evaluations</li>
+                        <li>Track progress</li>
+                        <li>Earn certificates</li>
+                    </ul>
+                </div>
+
+                <div class="role-card">
+                    <h3>👨‍🏫 Teacher</h3>
+                    <p>Create and manage courses with lessons and evaluations</p>
+                    <ul class="features">
+                        <li>Create courses</li>
+                        <li>Add lessons</li>
+                        <li>Create evaluations</li>
+                        <li>Track student progress</li>
+                        <li>View analytics</li>
+                    </ul>
+                </div>
+
+                <div class="role-card">
+                    <h3>🎯 Promoter</h3>
+                    <p>Manage modules and issue certificates to students</p>
+                    <ul class="features">
+                        <li>Create modules</li>
+                        <li>Manage enrollments</li>
+                        <li>Issue certificates</li>
+                        <li>View statistics</li>
+                        <li>Export reports</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- STUDENT DASHBOARD -->
+        <div id="student" class="dashboard">
+            <h2>Student Dashboard</h2>
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="number">5</div>
+                    <div class="label">Enrolled Courses</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">65%</div>
+                    <div class="label">Average Progress</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">2</div>
+                    <div class="label">Certificates Earned</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">12</div>
+                    <div class="label">Lessons Completed</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem;">My Courses</h3>
+            <div class="course-grid">
+                <div class="course-card">
+                    <div class="course-header">Web Development</div>
+                    <div class="course-body">
+                        <h4>HTML, CSS, JavaScript</h4>
+                        <p style="font-size: 0.9rem; color: #94a3b8;">8 lessons completed</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%"></div>
+                        </div>
+                        <button class="btn" style="width: 100%;">Continue Learning</button>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-header">React Fundamentals</div>
+                    <div class="course-body">
+                        <h4>Modern JavaScript</h4>
+                        <p style="font-size: 0.9rem; color: #94a3b8;">5 lessons completed</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 50%"></div>
+                        </div>
+                        <button class="btn" style="width: 100%;">Continue Learning</button>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-header">Database Design</div>
+                    <div class="course-body">
+                        <h4>SQL & MySQL</h4>
+                        <p style="font-size: 0.9rem; color: #94a3b8;">3 lessons completed</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 30%"></div>
+                        </div>
+                        <button class="btn" style="width: 100%;">Continue Learning</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TEACHER DASHBOARD -->
+        <div id="teacher" class="dashboard">
+            <h2>Teacher Dashboard</h2>
+            <button class="btn" onclick="alert('Create new course feature')">+ Create New Course</button>
+
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="number">8</div>
+                    <div class="label">Courses Created</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">156</div>
+                    <div class="label">Total Students</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">42</div>
+                    <div class="label">Lessons</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">89%</div>
+                    <div class="label">Avg. Completion</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem;">My Courses</h3>
+            <div class="course-grid">
+                <div class="course-card">
+                    <div class="course-header">Web Development 101</div>
+                    <div class="course-body">
+                        <h4>5 Lessons</h4>
+                        <p style="font-size: 0.9rem; color: #94a3b8;">42 students enrolled</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;">Edit Course</button>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-header">Advanced React</div>
+                    <div class="course-body">
+                        <h4>8 Lessons</h4>
+                        <p style="font-size: 0.9rem; color: #94a3b8;">28 students enrolled</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;">Edit Course</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROMOTER DASHBOARD -->
+        <div id="promoter" class="dashboard">
+            <h2>Promoter Dashboard</h2>
+            <button class="btn" onclick="alert('Create new module feature')">+ Create New Module</button>
+
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="number">12</div>
+                    <div class="label">Modules</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">342</div>
+                    <div class="label">Total Students</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">89</div>
+                    <div class="label">Certificates Issued</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">76%</div>
+                    <div class="label">Validation Rate</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem;">Modules</h3>
+            <div class="course-grid">
+                <div class="course-card">
+                    <div class="course-header">Full Stack Development</div>
+                    <div class="course-body">
+                        <h4>8 Courses</h4>
+                        <p style="font-size: 0.9rem; color: #94a3b8;">125 students validated</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;">Manage Module</button>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-header">Data Science Basics</div>
+                    <div class="course-body">
+                        <h4>6 Courses</h4>
+                        <p style="font-size: 0.9rem; color: #94a3b8;">87 students validated</p>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;">Manage Module</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 LMS Messi. All rights reserved. | Designed for Modern Education</p>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all dashboards
+            document.querySelectorAll('.dashboard').forEach(el => {
+                el.classList.remove('active');
+            });
+            // Show selected dashboard
+            document.getElementById(pageId).classList.add('active');
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
